@@ -1,0 +1,108 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+// --- ENUMS (Strict choices for roles and countries) ---
+enum Role {
+  ADMIN
+  MANAGER
+  MEMBER
+}
+
+enum Country {
+  INDIA
+  USA
+}
+
+enum OrderStatus {
+  PENDING
+  COMPLETED
+  CANCELLED
+}
+
+// --- MODELS (Tables) ---
+
+model User {
+  id        String   @id @default(uuid()) // UUID is a standard random ID string
+  email     String   @unique
+  name      String
+  password  String   
+  role      Role     @default(MEMBER)
+  country   Country  
+  orders         Order[]
+  paymentMethods PaymentMethod[]
+  managedRestaurants Restaurant[]
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Restaurant {
+  id        String   @id @default(uuid())
+  name      String
+  country   Country  
+  
+  // Only a Manager can "own" or "manage" this record
+  managerId String?
+  manager   User?   @relation(fields: [managerId], references: [id])
+
+  menuItems MenuItem[]
+  orders    Order[]
+}
+
+model MenuItem {
+  id           String     @id @default(uuid())
+  name         String
+  price        Float
+  restaurantId String
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id])
+  orderItems   OrderItem[]
+}
+
+model Order {
+  id           String      @id @default(uuid())
+  userId       String
+  restaurantId String
+  status       OrderStatus @default(PENDING)
+  totalAmount  Float
+  
+  user       User       @relation(fields: [userId], references: [id])
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id])
+  items      OrderItem[]
+  
+  createdAt DateTime @default(now())
+}
+
+
+model OrderItem {
+  id         String   @id @default(uuid())
+  orderId    String
+  menuItemId String
+  quantity   Int
+  
+  order    Order    @relation(fields: [orderId], references: [id])
+  menuItem MenuItem @relation(fields: [menuItemId], references: [id])
+}
+
+model PaymentMethod {
+  id        String @id @default(uuid())
+  userId    String
+  last4     String 
+  brand     String 
+  
+  user User @relation(fields: [userId], references: [id])
+}
+

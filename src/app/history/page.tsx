@@ -2,6 +2,7 @@ import { auth } from "@/auth";
 import { db } from "@/lib/db";
 import { redirect } from "next/navigation";
 import PaymentEditor from "../../component/Payment-Updater/payment-editor";
+import Link from "next/link";
 export default async function HistoryPage() {
     const session = await auth();
     // STRICTLY ADMIN ONLY
@@ -16,6 +17,7 @@ export default async function HistoryPage() {
     return (
         <div className="p-8 bg-white min-h-screen">
             <h1 className="text-2xl font-bold mb-6">Global Order History</h1>
+            <Link href={"/"}>← Back to Menu</Link>
 
             <div className="overflow-x-auto">
                 <table className="min-w-full border text-sm text-center">

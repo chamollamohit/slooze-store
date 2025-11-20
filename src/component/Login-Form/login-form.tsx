@@ -45,7 +45,7 @@ export default function LoginForm() {
             className="space-y-4 w-full max-w-sm p-6 border rounded-lg shadow-md bg-white"
         >
             <h1 className="text-2xl font-bold text-center mb-6">
-                Food-Hub Login
+                Slooze Store Login
             </h1>
 
             {/* Email */}
@@ -93,6 +93,7 @@ export default function LoginForm() {
             </button>
 
             <div className="text-xs text-gray-500 mt-4 text-center space-y-1">
+                <p>Password: pass</p>
                 <p>Admin: nick@slooze.xyz</p>
                 <p>Manager (IND): marvel@slooze.xyz</p>
                 <p>Manager (USA): cap@slooze.xyz</p>

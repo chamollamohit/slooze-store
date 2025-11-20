@@ -58,7 +58,7 @@ export default async function CheckoutPage({ params }: PageProps) {
                                 Table {order.tableNo}
                             </h1>
                             <p className="text-indigo-100 text-sm">
-                                Opened by: {order.user.name}
+                                Handled by: {order.user.name}
                             </p>
                         </div>
                         <div className="text-right">

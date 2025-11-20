@@ -22,9 +22,16 @@ export default async function Home() {
                         </div>
                         <div>Store</div>
                     </div>
-
-                    <Link href={"/dashboard"}>Dashboard</Link>
-                    <Link href={"/history"}>History</Link>
+                    <div className="flex gap-4">
+                        <div>
+                            <Link href={"/dashboard"}>Dashboard</Link>
+                        </div>
+                        <div>
+                            {session.user.role === "ADMIN" && (
+                                <Link href={"/history"}>History</Link>
+                            )}
+                        </div>
+                    </div>
                     <div className="flex items-center gap-4">
                         <div className="text-right hidden sm:block">
                             <div className="text-sm font-medium text-gray-900">

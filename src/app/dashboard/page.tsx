@@ -2,6 +2,8 @@ import { auth } from "@/auth";
 import { db } from "@/lib/db";
 import Link from "next/link";
 import { Country, Prisma } from "@prisma/client";
+import RemoveButton from "@/component/Remove-Cart-Item/remove-button";
+
 export default async function DashboardPage() {
     const session = await auth();
     if (!session) return <div>Login required</div>;
@@ -32,7 +34,7 @@ export default async function DashboardPage() {
                     ? "Global Operations"
                     : "Floor Dashboard"}
             </h1>
-
+            <Link href={"/"}>← Back to Menu</Link>
             <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
                 {activeTables.map((order) => {
                     const total = order.items.reduce(
@@ -99,6 +101,7 @@ export default async function DashboardPage() {
                                                             2
                                                         )}
                                                     </td>
+
                                                     <td className="py-4 text-right font-bold text-gray-900">
                                                         $
                                                         {(
@@ -106,6 +109,14 @@ export default async function DashboardPage() {
                                                                 .price *
                                                             item.quantity
                                                         ).toFixed(2)}
+                                                    </td>
+                                                    <td className="py-4 text-center">
+                                                        <RemoveButton
+                                                            orderId={order.id}
+                                                            itemId={
+                                                                item.menuItem.id
+                                                            }
+                                                        />
                                                     </td>
                                                 </tr>
                                             ))}
@@ -115,13 +126,14 @@ export default async function DashboardPage() {
                                         ${total.toFixed(2)}
                                     </p>
                                 </div>
-
-                                <Link
-                                    href={`/checkout/${order.id}`}
-                                    className="block w-full mt-4 bg-indigo-600 text-white text-center py-2 rounded hover:bg-indigo-700 font-medium"
-                                >
-                                    Manage & Pay
-                                </Link>
+                                {total !== 0 && (
+                                    <Link
+                                        href={`/checkout/${order.id}`}
+                                        className="block w-full mt-4 bg-indigo-600 text-white text-center py-2 rounded hover:bg-indigo-700 font-medium"
+                                    >
+                                        Manage & Pay
+                                    </Link>
+                                )}
                             </div>
                         </div>
                     );

@@ -12,7 +12,7 @@ async function main() {
     await prisma.order.deleteMany();
     await prisma.menuItem.deleteMany();
     await prisma.restaurant.deleteMany();
-    await prisma.paymentMethod.deleteMany();
+
     await prisma.user.deleteMany();
 
     console.log("🧹 Cleaned up previous data.");

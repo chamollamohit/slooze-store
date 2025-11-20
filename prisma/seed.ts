@@ -18,7 +18,7 @@ async function main() {
     console.log("🧹 Cleaned up previous data.");
 
     // 2. Hash the password (all users get 'password123' for simplicity)
-    const password = await hash("password123", 12);
+    const password = await hash("pass", 12);
 
     // 3. Create Users (Admins, Managers, Members)
 

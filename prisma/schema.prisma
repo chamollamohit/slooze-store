@@ -33,10 +33,16 @@ enum OrderStatus {
   CANCELLED
 }
 
+enum PaymentMode {
+  CASH
+  UPI
+  CARD
+}
+
 // --- MODELS (Tables) ---
 
 model User {
-  id        String   @id @default(uuid()) // UUID is a standard random ID string
+  id        String   @id @default(uuid()) 
   email     String   @unique
   name      String
   password  String   
@@ -54,13 +60,10 @@ model Restaurant {
   id        String   @id @default(uuid())
   name      String
   country   Country  
-  
-  // Only a Manager can "own" or "manage" this record
   managerId String?
   manager   User?   @relation(fields: [managerId], references: [id])
-
   menuItems MenuItem[]
-  orders    Order[]
+  orders    Order[] 
 }
 
 model MenuItem {
@@ -77,8 +80,9 @@ model Order {
   userId       String
   restaurantId String
   status       OrderStatus @default(PENDING)
-  totalAmount  Float
-  
+  totalAmount  Float @default(0)
+  paymentMode  PaymentMode?
+  tableNo      String
   user       User       @relation(fields: [userId], references: [id])
   restaurant Restaurant @relation(fields: [restaurantId], references: [id])
   items      OrderItem[]
@@ -86,7 +90,7 @@ model Order {
   createdAt DateTime @default(now())
 }
 
-
+// Cart Items
 model OrderItem {
   id         String   @id @default(uuid())
   orderId    String
@@ -95,6 +99,7 @@ model OrderItem {
   
   order    Order    @relation(fields: [orderId], references: [id])
   menuItem MenuItem @relation(fields: [menuItemId], references: [id])
+  @@unique([orderId, menuItemId])
 }
 
 model PaymentMethod {

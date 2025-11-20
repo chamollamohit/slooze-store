@@ -31,10 +31,11 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                 );
 
                 if (!passwordsMatch) {
-                    throw new Error("Invalid password");
+                    return null;
                 }
 
                 // Return the user object (this gets passed to the JWT callback)
+
                 return user;
             },
         }),
@@ -46,7 +47,9 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                 token.role = user.role;
                 token.country = user.country;
                 token.id = user.id;
+                token.picture = null;
             }
+
             return token;
         },
         // 3. Add Role/Country to the Session (runs on every page load)

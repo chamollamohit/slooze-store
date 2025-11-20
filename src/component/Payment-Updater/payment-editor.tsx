@@ -76,10 +76,7 @@ export default function PaymentEditor({ orderId, currentMode }: Props) {
                 {currentMode || "-"}
             </span>
             {currentMode !== null ? (
-                <button
-                    onClick={() => setIsEditing(true)}
-                    className="opacity-0 group-hover:opacity-100 text-indigo-600 text-xs hover:underline"
-                >
+                <button onClick={() => setIsEditing(true)}>
                     <svg
                         width="20px"
                         height="20px"

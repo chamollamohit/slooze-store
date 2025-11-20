@@ -6,18 +6,17 @@ const prisma = new PrismaClient();
 async function main() {
     console.log("🌱 Starting database seed...");
 
-    // 1. Cleanup: Delete existing data in correct order (child -> parent)
-    // This prevents "Foreign Key Constraint" errors when re-seeding
+    // 1. Cleanup: Delete existing data in correct order
+
     await prisma.orderItem.deleteMany();
     await prisma.order.deleteMany();
     await prisma.menuItem.deleteMany();
     await prisma.restaurant.deleteMany();
-
     await prisma.user.deleteMany();
 
     console.log("🧹 Cleaned up previous data.");
 
-    // 2. Hash the password (all users get 'password123' for simplicity)
+    // 2. Hash the password
     const password = await hash("pass", 12);
 
     // 3. Create Users (Admins, Managers, Members)
